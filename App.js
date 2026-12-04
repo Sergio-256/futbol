@@ -1,22 +1,16 @@
-import {React, useEffect} from 'react';
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
-const App = () => {
+import { StyleSheet, ScrollView } from 'react-native';
+import dadesequip from './assets/dades/dades.json';
+import InfoEquip from './components/InfoEquip';
 
-
-
-// Pantalla Principal
+export default function App() {
   return (
-    <View style={styles.container}>
-      <StatusBar style="auto" />
-      <Text style={styles.titol}>Llistat de partits:</Text>
-      <View style={{flex:0.25}}>
-        <Text style={{fontSize:18}}>Valencia</Text>
-      </View>
-    </View>
+    <ScrollView style={styles.container}>
+      {dadesequip.equips.map((item) => (
+        <InfoEquip key={item.idTeam} equip={item} />
+      ))}
+    </ScrollView>
   );
-};
-
+}
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -31,4 +25,3 @@ const styles = StyleSheet.create({
 
   }
 });
-export default App;
